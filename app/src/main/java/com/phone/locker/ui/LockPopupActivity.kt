@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import com.phone.locker.R
 
 class LockPopupActivity : Activity() {
 
@@ -54,7 +55,7 @@ class LockPopupActivity : Activity() {
         
         val remainingTime = sessionEndTime - System.currentTimeMillis()
         if (remainingTime > 0) {
-            val minutes = remainingTime / 1000 / 60
+            var minutes = remainingTime / 1000 / 60
             val seconds = (remainingTime / 1000) % 60
             val hours = minutes / 60
             minutes %= 60

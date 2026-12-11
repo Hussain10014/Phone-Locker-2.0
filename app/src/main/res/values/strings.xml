@@ -38,4 +38,8 @@
     <string name="join_group_button">Join Group</string>
     <string name="groups_desc">Invite friends and compete on focus hours!</string>
     <string name="stats_desc">Statistics are based on Usage Stats permission. Data resets when you clear app data.</string>
+    <string name="join_group">Join Group</string>
+    <string name="create_group">Create Group</string>
+    <string name="music_title">Focus Music</string>
+    <string name="music_playing">Playing focus music</string>
 </resources>

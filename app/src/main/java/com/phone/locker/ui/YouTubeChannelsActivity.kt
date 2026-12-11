@@ -2,18 +2,21 @@ package com.phone.locker.ui
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.phone.locker.R
 
 /**
- * YouTube Study Mode: Whitelist only specific YouTube channels.
+ * YouTube Study Mode: whitelist only specific YouTube channels.
  * All other YouTube content (including Shorts) is blocked during focus sessions.
- * Users enter channel IDs they want to allow.
+ * Users enter channel names they want to allow (long-press a channel to remove it).
  */
 class YouTubeChannelsActivity : AppCompatActivity() {
 
@@ -30,10 +33,18 @@ class YouTubeChannelsActivity : AppCompatActivity() {
         val addButton = findViewById<Button>(R.id.btnAddChannel)
 
         val whitelisted = getWhitelistedChannels()
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_2, android.R.id.text1, whitelisted) { position, view, parent ->
-            val chan = getItem(position) ?: return@Adapter
-            view.findViewById<android.widget.TextView>(android.R.id.text1).text = chan
-            return@Adapter view
+
+        // Simple, reliable adapter: one channel per row.
+        val adapter = object : ArrayAdapter<String>(
+            this,
+            android.R.layout.simple_list_item_1,
+            whitelisted
+        ) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent)
+                view.findViewById<TextView>(android.R.id.text1).text = getItem(position)
+                return view
+            }
         }
         listView.adapter = adapter
 

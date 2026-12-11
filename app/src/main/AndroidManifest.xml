@@ -56,6 +56,12 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.PhoneLocker.FullScreen" />
 
+        <!-- App picker (choose which apps to block) -->
+        <activity
+            android:name=".ui.AppSelectActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PhoneLocker.AppCompat" />
+
         <!-- Settings Activity -->
         <activity
             android:name=".ui.SettingsActivity"
